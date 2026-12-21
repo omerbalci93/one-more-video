@@ -1,0 +1,30 @@
+# Personal exports and local analysis products. Keep real files outside this repo.
+[Tt]akeout*/
+*.zip
+*.tgz
+*.tar*
+*.json
+*.jsonl
+*.html
+*.csv
+*.tsv
+*.parquet
+*.sqlite*
+*.pkl
+*.npy
+*.npz
+*.log
+data/
+private/
+models/
+outputs/
+cache/
+.env*
+
+# Python and editor state
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
