@@ -31,7 +31,8 @@ Keep the archive outside the repository. Provide either a ZIP containing exactly
 
 | Output | Interpretation |
 | --- | --- |
-| `candidate_starts` | Timestamped records with a recognized video link and a plausible title, before removing ties |
+| `marked_ads` | Timestamped records explicitly marked `From Google Ads` in the English export. These interrupt prediction windows. |
+| `candidate_starts` | Timestamped records with a recognized video link and a plausible title, excluding marked ads, before removing ties |
 | `candidates_with_channel_link` | Candidate starts with a recognizable channel URL in the export's subtitles field |
 | `sessions` | Groups of timestamped records separated by gaps of at least 45 minutes. Try `--gap 30` or `--gap 60` for sensitivity checks. |
 | `one_video_windows` | Times a usable start follows one usable start in the same session |

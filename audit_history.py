@@ -50,6 +50,15 @@ def video_id(url):
     return None
 
 
+def is_ad(record):
+    """Use explicit Takeout metadata, never title keywords, to identify ads."""
+    details = record.get("details")
+    return isinstance(details, list) and any(
+        isinstance(detail, dict) and detail.get("name") == "From Google Ads"
+        for detail in details
+    )
+
+
 def has_title(record):
     title = record.get("title")
     if not isinstance(title, str):
@@ -73,7 +82,7 @@ def audit(records, gap_minutes=45):
     if gap_minutes <= 0:
         raise ValueError("The session gap must be positive.")
     counts = dict.fromkeys((
-        "invalid_time", "unrecognized_video_link", "missing_or_url_title",
+        "invalid_time", "marked_ads", "unrecognized_video_link", "missing_or_url_title",
         "candidate_starts", "candidates_with_channel_link", "tied_records",
         "sessions", "sessions_with_3_in_a_row",
         "one_video_windows", "five_video_windows", "immediate_replays",
@@ -92,7 +101,10 @@ def audit(records, gap_minutes=45):
             counts["invalid_time"] += 1
             continue
         key = video_id(row.get("titleUrl"))
-        if not key:
+        if is_ad(row):
+            counts["marked_ads"] += 1
+            key = None
+        elif not key:
             counts["unrecognized_video_link"] += 1
         elif not has_title(row):
             counts["missing_or_url_title"] += 1
@@ -102,7 +114,7 @@ def audit(records, gap_minutes=45):
             counts["candidates_with_channel_link"] += int(has_channel_link(row))
         events.append((instant, key))
 
-    if records and not counts["candidate_starts"]:
+    if records and not counts["candidate_starts"] and not counts["marked_ads"]:
         raise ValueError("No usable video starts. Check the input format and watch history fields.")
 
     events.sort(key=lambda event: event[0])

@@ -86,6 +86,15 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["sessions_with_five_video_windows"], 2)
         self.assertEqual(result["max_five_video_windows_per_session"], 3)
 
+    def test_ads_are_not_predictions_and_break_adjacency(self):
+        ad = watch(1) | {"details": [{"name": "From Google Ads"}]}
+        regular = watch(2) | {"title": "Watched How Google Ads works", "details": None}
+        report = audit([watch(0), ad, regular])
+        self.assertEqual(report["marked_ads"], 1)
+        self.assertEqual(report["candidate_starts"], 2)
+        self.assertEqual(report["one_video_windows"], 0)
+        self.assertEqual(audit([ad])["candidate_starts"], 0)
+
     def test_empty_export(self):
         report = audit([])
         self.assertEqual(report["sessions"], 0)
