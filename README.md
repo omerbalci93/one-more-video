@@ -36,6 +36,8 @@ Keep the archive outside the repository. Provide either a ZIP containing exactly
 | `sessions` | Groups of timestamped records separated by gaps of at least 45 minutes. Try `--gap 30` or `--gap 60` for sensitivity checks. |
 | `one_video_windows` | Times a usable start follows one usable start in the same session |
 | `five_video_windows` | Times a usable start follows five consecutive usable starts. This is the candidate sample for a fair comparison of both models. |
+| `sessions_with_five_video_windows` | Distinct sessions that supply at least one such prediction. Overlapping windows from a single session share much of the same history. |
+| `max_five_video_windows_per_session` | Largest contribution from any one session. Compare with the total before splitting whole sessions into training and test sets. |
 | `sessions_with_3_in_a_row` | Sessions containing at least three consecutive usable starts, before topic labeling |
 
 Tied timestamps, missing titles and unrecognized links interrupt prediction windows. Immediate replays count as separate events. Rows without usable timestamps cannot be placed in sequence and are counted separately. Review these exclusions and check for ads, shared activity, localized placeholders and gaps in coverage before modeling. The audit estimates data availability only. No models have been fitted yet.

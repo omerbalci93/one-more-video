@@ -77,6 +77,7 @@ def audit(records, gap_minutes=45):
         "candidate_starts", "candidates_with_channel_link", "tied_records",
         "sessions", "sessions_with_3_in_a_row",
         "one_video_windows", "five_video_windows", "immediate_replays",
+        "sessions_with_five_video_windows", "max_five_video_windows_per_session",
     ), 0)
     events = []
     for row in records:
@@ -107,25 +108,32 @@ def audit(records, gap_minutes=45):
     events.sort(key=lambda event: event[0])
     frequencies = Counter(instant for instant, _ in events)
     previous_time = previous_id = None
-    run = longest = 0
+    run = session_windows = 0
     gap = timedelta(minutes=gap_minutes)
     for instant, key in events:
         if previous_time is None or instant - previous_time >= gap:
-            counts["sessions_with_3_in_a_row"] += int(longest >= 3)
             counts["sessions"] += 1
             previous_id = None
-            run = longest = 0
+            run = session_windows = 0
+            reached_three = False
         # Do not construct a transition across an ambiguous or unknown record.
         if frequencies[instant] > 1:
             counts["tied_records"] += 1
             key = None
         run = run + 1 if key else 0
-        longest = max(longest, run)
+        if run == 3 and not reached_three:
+            counts["sessions_with_3_in_a_row"] += 1
+            reached_three = True
         counts["one_video_windows"] += int(run >= 2)
-        counts["five_video_windows"] += int(run >= 6)
+        if run >= 6:
+            counts["sessions_with_five_video_windows"] += int(session_windows == 0)
+            session_windows += 1
+            counts["five_video_windows"] += 1
+            counts["max_five_video_windows_per_session"] = max(
+                counts["max_five_video_windows_per_session"], session_windows
+            )
         counts["immediate_replays"] += int(key is not None and key == previous_id)
         previous_time, previous_id = instant, key
-    counts["sessions_with_3_in_a_row"] += int(longest >= 3)
     return {
         "records": len(records),
         "gap_minutes": gap_minutes,

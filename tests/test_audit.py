@@ -76,6 +76,16 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["candidates_with_channel_link"], 1)
         self.assertNotIn("fictional", json.dumps(result))
 
+    def test_prediction_windows_are_grouped_by_session_even_across_breaks(self):
+        first = [watch(i) for i in range(14)]
+        first[6]["title"] = None
+        second = [watch(i) for i in range(20, 26)]
+        result = audit(first + second, gap_minutes=5)
+        self.assertEqual(result["sessions_with_3_in_a_row"], 2)
+        self.assertEqual(result["five_video_windows"], 4)
+        self.assertEqual(result["sessions_with_five_video_windows"], 2)
+        self.assertEqual(result["max_five_video_windows_per_session"], 3)
+
     def test_empty_export(self):
         report = audit([])
         self.assertEqual(report["sessions"], 0)
