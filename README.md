@@ -2,6 +2,10 @@
 
 DSA210 course project
 
+**[Open the first exploratory notebook](01_eda.ipynb)** · Saved charts and tables are available without the personal export.
+
+Sessions with at least 51 usable starts make up **3.4% of development sessions with usable data** but contribute **43.5% of five-video prediction opportunities**. This motivates checking performance both per prediction and per session.
+
 ## Research question
 
 How much better can I predict the topic of my next YouTube video from my last five videos than from my last one? When do I stay on a topic, switch topics, or explore a channel I haven't seen before in my recorded history?
@@ -17,6 +21,26 @@ How much better can I predict the topic of my next YouTube video from my last fi
 ## Data
 
 The project uses my own YouTube watch history. The raw export stays local. The analysis describes recorded viewing choices and does not establish what YouTube recommended or what caused a click.
+
+## Build the dataset and run the notebook
+
+The preprocessing and notebook environment was tested with Python 3.14 on Windows. From the repository root, use an English Takeout watch history file.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe prepare_history.py "C:\path\outside\repo\watch-history.json"
+```
+
+Open `01_eda.ipynb` in a notebook editor, choose the virtual environment as the kernel and run all cells from the repository root. The study dates, plots and written interpretations refer to this export. Other exports require reviewing the dates and updating the narrative.
+
+The script creates or refreshes `../private/youtube.sqlite` beside the repository. Keep that file private. It includes titles, video identifiers, channel links and timestamps. The notebook reads only selected fields and displays aggregates.
+
+- **Study window.** Use records from 2023 onward after a gap in coverage. This export resumes in July 2023. Earlier starts stay in the archive. Times use UTC+3.
+- **Starts.** The `starts` table preserves repeated plays and adds local calendar fields, session position, prior uninterrupted starts, time since the previous start, channel repeats and first observed channels. Weekdays start at Monday = 0. Channel history restarts at the study boundary.
+- **Boundaries.** An excluded record breaks the sequence. The end state distinguishes a following usable start, a session boundary, an interruption and the open end of the export. End state and gaps observed at the prediction target must never become predictor inputs.
+- **Sessions.** Tables `sessions_30`, `sessions_45` and `sessions_60` summarize exclusions and possible predictions at each gap in minutes. The primary 45-minute definition reserves the last 20% of whole study sessions for evaluation. The alternative gaps are used only to compare sample sizes here.
 
 ## First milestone — check the export
 
