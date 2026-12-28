@@ -1,14 +1,25 @@
 # One More Video? Predictability, Exploration, and Topic Persistence on YouTube
 
-DSA210 course project
+**You get five videos. Can you guess what I’ll watch next?**
 
-**[Open the first exploratory notebook](01_eda.ipynb)** · Saved charts and tables are available without the personal export.
+Imagine my last five videos were a chess puzzle, a basketball highlight, and three more chess puzzles. What’s video six? Another checkmate, a dunk, or a sudden urge to learn how to bake sourdough?
 
-Sessions with at least 51 usable starts make up **3.4% of development sessions with usable data** but contribute **43.5% of five-video prediction opportunities**. This motivates checking performance both per prediction and per session.
+For my DSA210 project, I’m turning **30,740 video starts** from my YouTube history into a guessing game. One model gets to see the topic of my last video. Another gets the last five. Both have to guess the next topic. Will the extra clues help, or is the last video already giving away the plot?
 
 ## Research question
 
-How much better can I predict the topic of my next YouTube video from my last five videos than from my last one? When do I stay on a topic, switch topics, or explore a channel I haven't seen before in my recorded history?
+**Does knowing the topics of my last five videos improve next-topic prediction over knowing only the most recent one?**
+
+Two related questions explore what happens inside a rabbit hole.
+
+- **Persistence** — After two videos on the same topic, how many more do I watch before switching topics or ending the session?
+- **Exploration** — How often do I stay on the same topic while watching a channel for the first time in the study period?
+
+## What makes prediction tricky?
+
+In the development data, sessions with 51 or more usable starts account for just **3.4% of sessions** with usable data but supply **43.5% of the guesses**. A model could get very good at predicting my longest rabbit holes and still struggle on an ordinary day.
+
+**[Explore the viewing patterns →](01_eda.ipynb)** The charts are ready to read. No downloads required.
 
 ## Topic labeling · provisional results
 
