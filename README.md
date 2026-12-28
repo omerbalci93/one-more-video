@@ -10,6 +10,38 @@ Sessions with at least 51 usable starts make up **3.4% of development sessions w
 
 How much better can I predict the topic of my next YouTube video from my last five videos than from my last one? When do I stay on a topic, switch topics, or explore a channel I haven't seen before in my recorded history?
 
+## Topic labeling · provisional results
+
+I encoded 29,792 distinct normalized titles locally with multilingual MiniLM. Only the 24,401 distinct development titles were used to fit K-means. The selected centroids assign a provisional label to each of the 30,740 study starts.
+
+![Comparison of development clustering solutions](topic_diagnostics.png)
+
+**Why try ten groups?** Across three seeds, the mean adjusted Rand index reached 0.994. Higher values indicate that runs group the same titles together even when cluster numbers differ. However, a silhouette score of 0.017 indicates substantial overlap. Consistent grouping alone cannot establish topic accuracy.
+
+A diagnostic using six sets of subject keywords matched 4,102 development titles to exactly one set. Both eight and ten clusters scored 0.441 on adjusted Rand agreement with these rough categories. Ten separated fitness and programming more clearly, while gaming titles remained dispersed. The terms were selected after exploring the data, so this is an exploratory check. Cluster numbers remain provisional until a blind pair review.
+
+### Reproduce the topic analysis
+
+Run these commands from the repository after preparing the database. Only the download step needs network access after dependency installation. Vectors, assignments and review titles stay in the sibling private folder.
+
+```powershell
+.\.venv\Scripts\python.exe embed_titles.py --download
+.\.venv\Scripts\python.exe embed_titles.py
+.\.venv\Scripts\python.exe cluster_topics.py
+.\.venv\Scripts\python.exe check_groups.py
+.\.venv\Scripts\python.exe plot_topics.py
+.\.venv\Scripts\python.exe cluster_topics.py --select 10
+.\.venv\Scripts\python.exe review_topics.py
+```
+
+The encoder removes generic short-video hashtags, averages non-padding token embeddings and normalizes each vector. For each group count, the fit with the lowest within-cluster sum of squares across three seeds is retained. Silhouette uses a fixed sample of 3,000 development titles. The assignment margin is the relative difference between the nearest and second-nearest centroid distances.
+
+For the blind check, open the private review page locally and rate 60 random consecutive development pairs. Keep the page and ratings outside Git. Run the following command with the saved ratings to compare decisions with cluster matches, including an always-different baseline. Review the confusion table because the two outcomes can be imbalanced. Regenerate assignments and review materials together if the database changes.
+
+```powershell
+.\.venv\Scripts\python.exe review_topics.py --ratings "C:\path\outside\repo\ratings.csv"
+```
+
 ## Planned analysis
 
 - Group my YouTube Takeout watch events into viewing sessions and assign topics from video titles with a local text model.
