@@ -1,6 +1,6 @@
 # Does the fifth clue help?
 
-**The five-video model made 15 more correct guesses across 1,371 examples.** That small lead could plausibly disappear on different sessions. The clusters are provisional, and the blind human review is pending. These are development results only.
+**The five-video model made 15 more correct guesses across 1,371 examples.** That small lead could plausibly disappear on different sessions. The [blind review](README.md#can-a-topic-change-without-the-subject-changing) found that 13 of 18 shared-subject pairs crossed cluster boundaries. These results describe cluster IDs and may understate subject persistence. These are development results only.
 
 ![Streak outcomes and prediction accuracy](figures/behavior.png)
 

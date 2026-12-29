@@ -17,7 +17,7 @@ Two related questions explore what happens inside a rabbit hole.
 
 ## Did five clues beat one?
 
-The five-video model got **15 more guesses right out of 1,371** in a development check. Its accuracy lead was small enough that either model could come out ahead on other sessions. The blind topic review and final evaluation are pending.
+The five-video model got **15 more guesses right out of 1,371** in a development check. Its accuracy lead was small enough that either model could come out ahead on other sessions. The blind review found that cluster matches miss many shared subjects. Final evaluation is still pending.
 
 ![Development results for streaks and prediction](figures/behavior.png)
 
@@ -37,7 +37,25 @@ I encoded 29,792 distinct normalized titles locally with multilingual MiniLM. On
 
 **Why try ten groups?** Across three seeds, the mean adjusted Rand index reached 0.994. Higher values indicate that runs group the same titles together even when cluster numbers differ. However, a silhouette score of 0.017 indicates substantial overlap. Consistent grouping alone cannot establish topic accuracy.
 
-A diagnostic using six sets of subject keywords matched 4,102 development titles to exactly one set. Both eight and ten clusters scored 0.441 on adjusted Rand agreement with these rough categories. Ten separated fitness and programming more clearly, while gaming titles remained dispersed. The terms were selected after exploring the data, so this is an exploratory check. Cluster numbers remain provisional until a blind pair review.
+A diagnostic using six sets of subject keywords matched 4,102 development titles to exactly one set. Both eight and ten clusters scored 0.441 on adjusted Rand agreement with these rough categories. Ten separated fitness and programming more clearly, while gaming titles remained dispersed. The terms were selected after exploring the data, so this is an exploratory check. The blind review below checks how often the ten-cluster solution captures shared subjects.
+
+### Can a topic change without the subject changing?
+
+I rated 60 random adjacent title pairs from development sessions without seeing their cluster labels. Two pairs were unclear. Among 58 decided pairs from 55 sessions, the model agreed with me on **41 (70.7%)**. Always guessing different gets 40 right (69.0%).
+
+![Human pair judgments compared with the ten-cluster assignments](figures/review.png)
+
+The key weakness is missed connections. Only 5 of 18 pairs I rated as sharing a subject landed in the same cluster. The model flagged 9 pairs as matches overall, compared with my 18. This could make streaks look shorter. The reported 17.2% continuation rate measures **cluster persistence**. This review does not directly estimate continuation after a two-video streak.
+
+| Groups | Correct out of 58 | Same-subject precision | Same-subject recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| 6 | 36 | 40.0% | 44.4% | 0.421 |
+| 8 | 38 | 42.9% | 33.3% | 0.375 |
+| 10 | 41 | 55.6% | 27.8% | 0.370 |
+
+The ten-group solution has the highest overall agreement but the lowest recall. Its chance-adjusted agreement (Cohen's kappa) is 0.206. A single reviewer and 18 positive examples limit precision. The comparison across group counts is exploratory.
+
+As an alternative, ranking pairs by cosine similarity of their title embeddings yielded ROC AUC 0.661 on these same decisions. This measures ranking, not accuracy. Any rule tuned on these judgments needs separate validation before being used to claim improved topic matching.
 
 ### Reproduce the topic analysis
 
@@ -58,12 +76,12 @@ The encoder removes generic short-video hashtags, averages non-padding token emb
 For the blind check, open the private review page locally and rate 60 random consecutive development pairs. Keep the page and ratings outside Git. Run the following command with the saved ratings to compare decisions with cluster matches, including an always-different baseline. Review the confusion table because the two outcomes can be imbalanced. Regenerate assignments and review materials together if the database changes.
 
 ```powershell
-.\.venv\Scripts\python.exe review_topics.py --ratings "C:\path\outside\repo\ratings.csv"
+.\.venv\Scripts\python.exe validate_topics.py "C:\path\outside\repo\ratings.csv"
 ```
 
 ## Remaining analysis
 
-- Check cluster matches against blind human judgments and address ambiguous labels.
+- Address missed same-subject pairs and check any revised method on independent judgments.
 - Freeze the labeling procedure and model choices before scoring the final evaluation sessions.
 - Compare the frequency baseline and both classifiers on identical targets, reporting accuracy and log loss.
 
@@ -114,4 +132,4 @@ Keep the archive outside the repository. Provide either a ZIP containing exactly
 | `max_five_video_windows_per_session` | Largest contribution from any one session. Compare with the total before splitting whole sessions into training and test sets. |
 | `sessions_with_3_in_a_row` | Sessions containing at least three consecutive usable starts, before topic labeling |
 
-Tied timestamps, missing titles and unrecognized links interrupt prediction windows. Immediate replays count as separate events. Rows without usable timestamps cannot be placed in sequence and are counted separately. Review these exclusions and check for ads, shared activity, localized placeholders and gaps in coverage before modeling. The audit estimates data availability only. No models have been fitted yet.
+Tied timestamps, missing titles and unrecognized links interrupt prediction windows. Immediate replays count as separate events. Rows without usable timestamps cannot be placed in sequence and are counted separately. Review these exclusions and check for ads, shared activity, localized placeholders and gaps in coverage before modeling. The audit estimates data availability only.
