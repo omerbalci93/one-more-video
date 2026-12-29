@@ -15,6 +15,14 @@ Two related questions explore what happens inside a rabbit hole.
 - **Persistence** — After two videos on the same topic, how many more do I watch before switching topics or ending the session?
 - **Exploration** — How often do I stay on the same topic while watching a channel for the first time in the study period?
 
+## Did five clues beat one?
+
+The five-video model got **15 more guesses right out of 1,371** in a development check. Its accuracy lead was small enough that either model could come out ahead on other sessions. The blind topic review and final evaluation are pending.
+
+![Development results for streaks and prediction](figures/behavior.png)
+
+**[See the streak curve, transition heatmap and model comparison](behavior.md)**
+
 ## What makes prediction tricky?
 
 In the development data, sessions with 51 or more usable starts account for just **3.4% of sessions** with usable data but supply **43.5% of the guesses**. A model could get very good at predicting my longest rabbit holes and still struggle on an ordinary day.
@@ -53,13 +61,11 @@ For the blind check, open the private review page locally and rate 60 random con
 .\.venv\Scripts\python.exe review_topics.py --ratings "C:\path\outside\repo\ratings.csv"
 ```
 
-## Planned analysis
+## Remaining analysis
 
-- Group my YouTube Takeout watch events into viewing sessions and assign topics from video titles with a local text model.
-- Compare a topic-frequency baseline, a one-step Markov model and a five-video classifier on the same later sessions and prediction opportunities. Evaluate next-topic predictions only when another video is observed in the session.
-- Measure the probability of continuing a streak after two consecutive same-topic videos. Separate topic switches from session endings. Estimate when half the streaks have ended.
-- If channel identifiers are available, measure how often a previously unseen channel appears within a familiar topic.
-- Present the results with a topic survival curve and a transition heatmap.
+- Check cluster matches against blind human judgments and address ambiguous labels.
+- Freeze the labeling procedure and model choices before scoring the final evaluation sessions.
+- Compare the frequency baseline and both classifiers on identical targets, reporting accuracy and log loss.
 
 ## Data
 
