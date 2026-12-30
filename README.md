@@ -57,6 +57,12 @@ The ten-group solution has the highest overall agreement but the lowest recall. 
 
 As an alternative, ranking pairs by cosine similarity of their title embeddings yielded ROC AUC 0.661 on these same decisions. This measures ranking, not accuracy. Any rule tuned on these judgments needs separate validation before being used to claim improved topic matching.
 
+### Can we catch more related videos?
+
+Direct title similarity found **9 of 18** related pairs, up from 5, but false matches rose from 4 to 7. Adding earlier channel history to named categories kept 5 true matches and reduced false matches to 2. These are exploratory comparisons on the first review. A fresh blind sample is ready.
+
+**[Compare all five methods and see how the new review works](topic_comparison.md)**
+
 ### Reproduce the topic analysis
 
 Run these commands from the repository after preparing the database. Only the download step needs network access after dependency installation. Vectors, assignments and review titles stay in the sibling private folder.

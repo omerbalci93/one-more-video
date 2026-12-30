@@ -16,7 +16,7 @@ def sample_pairs(events, n=60):
     return valid.assign(answer=valid.topic.eq(valid.previous_topic).map({True:"same", False:"different"}))
 
 
-def write_page(pairs):
+def write_page(pairs, filename="review.html", download="ratings.csv", confirmation=False):
     cards = []
     for i, row in enumerate(pairs.itertuples(), 1):
         choices = "".join(f'<label><input type="radio" required name="{i}" value="{v}">{v}</label>'
@@ -42,7 +42,10 @@ def write_page(pairs):
       const a=document.createElement('a');a.download='ratings.csv';
       a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click()};
     </script>"""
-    (PRIVATE / "review.html").write_text(page, encoding="utf-8")
+    if confirmation:
+        page = page.replace("Private review", "Second blind review")
+        page = page.replace("pair,rating", "confirmation_pair,rating")
+    (PRIVATE / filename).write_text(page.replace("'ratings.csv'", repr(download)), encoding="utf-8")
 
 
 def score(pairs, path):
