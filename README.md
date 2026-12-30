@@ -59,9 +59,9 @@ As an alternative, ranking pairs by cosine similarity of their title embeddings 
 
 ### Can we catch more related videos?
 
-Direct title similarity found **9 of 18** related pairs, up from 5, but false matches rose from 4 to 7. Adding earlier channel history to named categories kept 5 true matches and reduced false matches to 2. These are exploratory comparisons on the first review. A fresh blind sample is ready.
+Direct title similarity looked promising on the first review. On a second blind sample, it found **7 of 17** related pairs, exactly as many as K-means, with one extra false match. Channel-aware labels tied K-means on overall agreement. I kept the original clusters for the prediction study. Since they missed 10 of 17 related pairs, a cluster switch is weak evidence of a change in subject.
 
-**[Compare all five methods and see how the new review works](topic_comparison.md)**
+**[Compare the exploratory results and the second blind review](topic_comparison.md)**
 
 ### Reproduce the topic analysis
 
@@ -87,7 +87,7 @@ For the blind check, open the private review page locally and rate 60 random con
 
 ## Remaining analysis
 
-- Address missed same-subject pairs and check any revised method on independent judgments.
+- Report prediction scores as accuracy on cluster IDs and discuss the limitations identified in both blind reviews.
 - Freeze the labeling procedure and model choices before scoring the final evaluation sessions.
 - Compare the frequency baseline and both classifiers on identical targets, reporting accuracy and log loss.
 

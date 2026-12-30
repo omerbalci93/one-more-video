@@ -21,9 +21,23 @@ The first blind review exposed a problem. K-means split 13 of the 18 pairs I con
 - **Direct similarity.** Compare adjacent title vectors by cosine similarity. Five folds keep each session together. In each fold the other four folds choose a threshold maximizing balanced accuracy. Predicted matches are scored only in the excluded fold. The title-only cutoffs ranged from 0.119 to 0.474, showing sensitivity to this small sample.
 - **Limits.** The 58 judgments came from one person. The methods were compared after seeing the first review. F1 balances precision and recall for related pairs. Always predicting different gets 40 correct but finds no related pairs.
 
-## Fresh check
+## Second blind review
 
 I froze the original model, the channel-aware category predictions and the direct title rule (cutoff 0.416 rounded, tuned on all 58 decided pairs) before collecting more judgments. The second review draws one pair from each of 60 randomly selected eligible development sessions. It excludes all original review sessions and normalized titles, including unsure examples. This gives sessions equal weight, so compare methods within the new sample. Reviewers see only titles. No final evaluation sessions enter the comparison.
+
+**The apparent gain from direct similarity did not carry over.** I rated 17 pairs as sharing a subject, 36 as different and 7 as unsure. All three methods were scored on the same 53 decided pairs. An always-different rule gets 36 of 53 right (67.9%) and finds zero related pairs.
+
+| Frozen method | Found out of 17 | False matches out of 36 | Agreement | Same-subject F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Original ten clusters | 7 | 5 | 38/53 (71.7%) | 0.483 |
+| Direct title similarity | 7 | 6 | 37/53 (69.8%) | 0.467 |
+| Named categories with channel history | 6 | 4 | 38/53 (71.7%) | 0.444 |
+
+Direct similarity corrected four original errors but introduced five new ones. Channel-aware categories corrected five and introduced five. A one-pair difference gives little reason to switch. The sample is too small to establish equivalence, and it comes from one reviewer. The two reviews use different sampling rules, so I kept their results separate.
+
+**Decision.** Retain the original ten clusters as the prediction target. They missed 10 of 17 related pairs and falsely linked 5 of 36 different pairs. The estimated streak lengths describe repeated cluster assignments. Neither review directly measures how long a human-defined subject lasts.
+
+## Reproduce the comparison
 
 After the original [topic steps](README.md#reproduce-the-topic-analysis), run these commands from the repository root in the project environment. Freeze the review only once. The private page is saved beside the database as `confirm.html`.
 

@@ -2,10 +2,21 @@ import unittest
 import numpy as np
 import pandas as pd
 from improve_topics import history_blend, crossfit, threshold
-from confirm_topics import fresh_pairs
+from confirm_topics import fresh_pairs, comparison
 
 
 class Improvements(unittest.TestCase):
+    def test_paired_changes_can_cancel(self):
+        y = np.array([True, True, False, False])
+        rows = pd.DataFrame(dict(original=[True, False, True, False],
+                                 similarity=[True, True, False, False],
+                                 hybrid_match=[False, True, True, False]))
+        result = comparison(rows, y)
+        self.assertEqual(result.loc["hybrid_match", "gains"], 1)
+        self.assertEqual(result.loc["hybrid_match", "losses"], 1)
+        self.assertEqual(result.loc["similarity", "gains"], 2)
+        self.assertEqual(result.loc["original", "false_matches"], 1)
+
     def test_channel_context_is_strictly_historical(self):
         x = np.array([[1.,0.],[0.,1.],[0.,1.],[1.,0.]])
         z = history_blend(x,["a","b","a",None])

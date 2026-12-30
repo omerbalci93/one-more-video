@@ -44,6 +44,19 @@ def freeze(path):
     print("Saved",len(sample),"new pairs from",sample.session.nunique(),"sessions.")
 
 
+def comparison(decided, y):
+    """Compare each frozen rule with the original on identical decided pairs."""
+    rows = {}
+    baseline = decided.original.to_numpy() == y
+    for key in ["original", "similarity", "hybrid_match"]:
+        pred = decided[key].to_numpy()
+        correct = pred == y
+        rows[key] = dict(found=(pred & y).sum(), false_matches=(pred & ~y).sum(),
+                         gains=(correct & ~baseline).sum(), losses=(~correct & baseline).sum(),
+                         accuracy=correct.mean(), **metrics(y, pred))
+    return pd.DataFrame(rows).T
+
+
 def score(path):
     frozen = pd.read_csv(PRIVATE/"confirm_pairs.csv")
     data = candidates()
@@ -54,9 +67,9 @@ def score(path):
     if list(ratings.columns) != ["confirmation_pair","rating"]:
         raise ValueError("Use confirmation.csv from the second review.")
     decided,y = decisions(sample,ratings.rename(columns={"confirmation_pair":"pair"}))
-    print("Decided:",len(y),"Always different correct:",sum(~y))
-    print(pd.DataFrame({key:metrics(y,decided[key].to_numpy())
-                        for key in ["original","similarity","hybrid_match"]}).T.round(3))
+    print("Same:", y.sum(), "Different:", (~y).sum(), "Unsure:", len(sample)-len(y))
+    print("Always different accuracy:", round((~y).mean(), 3))
+    print(comparison(decided,y).round(3).to_string())
 
 
 if __name__ == "__main__":
