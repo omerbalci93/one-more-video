@@ -17,11 +17,20 @@ Two related questions explore what happens inside a rabbit hole.
 
 ## Did five clues beat one?
 
-The five-video model got **15 more guesses right out of 1,371** in a development check. Its accuracy lead was small enough that either model could come out ahead on other sessions. The blind review found that cluster matches miss many shared subjects. Final evaluation is still pending.
+**Five clues got 37 more guesses right. The winner ignored all five.** Always guessing the most frequent training cluster beat both classifiers on the same 2,480 later starts.
 
-![Development results for streaks and prediction](figures/behavior.png)
+![Accuracy on reserved viewing sessions](figures/final.png)
 
-**[See the streak curve, transition heatmap and model comparison](behavior.md)**
+The five-video lead over one was **1.49 percentage points**. The 95% interval runs from -0.30 to +3.41 points, and the lead disappeared with a shorter session gap. I found no reliable advantage for five clues.
+
+### How deep did the rabbit hole go?
+
+- **Persistence** — After two starts in the same cluster, 17.8% continued, 70.9% switched and 11.2% ended the session, among 516 cases with a known next outcome.
+- **Exploration** — 37.6% of same-cluster transitions led to a channel I had yet to encounter in the study period.
+
+A cluster is an imperfect stand-in for a subject. In my second blind review, the model split 10 of 17 pairs I considered related. These numbers describe recorded starts and algorithmic labels.
+
+**[Read the final results and robustness checks](results.md)** · [See the original development heatmap and streak curve](behavior.md) · [Explore the notebook](01_eda.ipynb)
 
 ## What makes prediction tricky?
 
@@ -85,12 +94,6 @@ For the blind check, open the private review page locally and rate 60 random con
 .\.venv\Scripts\python.exe validate_topics.py "C:\path\outside\repo\ratings.csv"
 ```
 
-## Remaining analysis
-
-- Report prediction scores as accuracy on cluster IDs and discuss the limitations identified in both blind reviews.
-- Freeze the labeling procedure and model choices before scoring the final evaluation sessions.
-- Compare the frequency baseline and both classifiers on identical targets, reporting accuracy and log loss.
-
 ## Data
 
 The project uses my own YouTube watch history. The raw export stays local. The analysis describes recorded viewing choices and does not establish what YouTube recommended or what caused a click.
@@ -138,4 +141,4 @@ Keep the archive outside the repository. Provide either a ZIP containing exactly
 | `max_five_video_windows_per_session` | Largest contribution from any one session. Compare with the total before splitting whole sessions into training and test sets. |
 | `sessions_with_3_in_a_row` | Sessions containing at least three consecutive usable starts, before topic labeling |
 
-Tied timestamps, missing titles and unrecognized links interrupt prediction windows. Immediate replays count as separate events. Rows without usable timestamps cannot be placed in sequence and are counted separately. Review these exclusions and check for ads, shared activity, localized placeholders and gaps in coverage before modeling. The audit estimates data availability only.
+Tied timestamps, missing titles and unrecognized links interrupt prediction windows. Immediate replays count as separate events. Rows without usable timestamps cannot be placed in sequence and are counted separately. Review these exclusions and check for ads, shared activity, localized placeholders and gaps in coverage before modeling. The audit estimates data availability only. [Run the final analysis](results.md#reproduce-locally) after building the database and assigning topics.
