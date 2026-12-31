@@ -62,6 +62,12 @@ def compare(d):
     cut = ids[len(ids) * 4 // 5]
     x = windows(d)
     train, valid = x[x.session < cut], x[x.session >= cut]
+    return predict_windows(train, valid), len(train)
+
+
+def predict_windows(train, valid):
+    if train.empty or valid.empty or train.session.max() >= valid.session.min():
+        raise ValueError("Require nonempty chronologically separated sessions.")
     scores = valid[["session"]].copy()
     for lag in (0, 1, 5):
         if lag == 0:
@@ -70,7 +76,8 @@ def compare(d):
         else:
             cols = [f"lag{i}" for i in range(1, lag+1)]
             enc = OneHotEncoder(handle_unknown="ignore")
-            model = LogisticRegression(max_iter=1000).fit(enc.fit_transform(train[cols]), train.topic)
+            model = LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000).fit(
+                enc.fit_transform(train[cols]), train.topic)
             prob = model.predict_proba(enc.transform(valid[cols]))
             classes = model.classes_
         y = valid.topic.to_numpy()
@@ -78,7 +85,7 @@ def compare(d):
             raise ValueError("Validation includes an unseen cluster.")
         scores[f"hit{lag}"] = (classes[prob.argmax(axis=1)] == y).astype(float)
         scores[f"loss{lag}"] = -np.log(prob[np.arange(len(y)), np.searchsorted(classes, y)].clip(1e-15))
-    return scores, len(train)
+    return scores
 
 
 def bootstrap(session, values, repeats=3000):
