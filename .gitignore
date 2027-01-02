@@ -4,12 +4,17 @@
 *.tgz
 *.tar*
 *.json
+!/model_summary.json
 *.jsonl
 *.html
 *.csv
 *.tsv
 *.parquet
 *.sqlite*
+*.db
+*.safetensors
+*.pt
+*.xlsx
 *.pkl
 *.npy
 *.npz

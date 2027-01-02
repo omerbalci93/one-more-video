@@ -1,0 +1,133 @@
+{
+  "training_targets": 6702,
+  "training_mode": 7,
+  "training_mode_count": 974,
+  "test_mode_count": 576,
+  "test_targets": 2480,
+  "contributing_sessions": 185,
+  "models": {
+    "Frequency": {
+      "correct": 576,
+      "session_accuracy": 0.21713706610839398,
+      "log_loss": 2.243643115858888
+    },
+    "Last one": {
+      "correct": 413,
+      "session_accuracy": 0.1623705564593762,
+      "log_loss": 2.2536929795295912
+    },
+    "Last five": {
+      "correct": 450,
+      "session_accuracy": 0.17399457812139643,
+      "log_loss": 2.2587050783921536
+    }
+  },
+  "five_only": 209,
+  "one_only": 172,
+  "loss_interval": [
+    -0.008258447046818697,
+    0.016674213537428446
+  ],
+  "checks": {
+    "45 min": {
+      "units": 2480,
+      "sessions": 185,
+      "one": 16.653226,
+      "five": 18.145161,
+      "diff": 1.491935,
+      "low": -0.301434,
+      "high": 3.404906
+    },
+    "Equal sessions": {
+      "units": 185,
+      "sessions": 185,
+      "one": 16.237056,
+      "five": 17.399458,
+      "diff": 1.162402,
+      "low": -1.496531,
+      "high": 3.700895
+    },
+    "Drop largest": {
+      "units": 2299,
+      "sessions": 184,
+      "one": 16.61592,
+      "five": 18.399304,
+      "diff": 1.783384,
+      "low": -0.114244,
+      "high": 3.619807
+    },
+    "6-20": {
+      "units": 475,
+      "sessions": 114,
+      "one": 16.0,
+      "five": 16.210526,
+      "diff": 0.210526,
+      "low": -2.895485,
+      "high": 3.463769
+    },
+    "21-50": {
+      "units": 1018,
+      "sessions": 54,
+      "one": 15.815324,
+      "five": 18.958743,
+      "diff": 3.143418,
+      "low": 0.296063,
+      "high": 5.992745
+    },
+    "51+": {
+      "units": 987,
+      "sessions": 17,
+      "one": 17.831814,
+      "five": 18.237082,
+      "diff": 0.405268,
+      "low": -2.31438,
+      "high": 3.575187
+    },
+    "30 min": {
+      "units": 2388,
+      "sessions": 183,
+      "one": 18.174204,
+      "five": 18.090452,
+      "diff": -0.083752,
+      "low": -1.677852,
+      "high": 1.756651
+    },
+    "60 min": {
+      "units": 2566,
+      "sessions": 182,
+      "one": 16.523772,
+      "five": 17.965705,
+      "diff": 1.441933,
+      "low": -0.038098,
+      "high": 2.980711
+    },
+    "Omit ads": {
+      "units": 2480,
+      "sessions": 185,
+      "one": 16.572581,
+      "five": 18.104839,
+      "diff": 1.532258,
+      "low": 0.079574,
+      "high": 3.059051
+    }
+  },
+  "outcomes": {
+    "switch": 366,
+    "stay": 92,
+    "end": 58,
+    "unknown": 31
+  },
+  "stay_interval": [
+    0.14820270310812433,
+    0.21357585658558403
+  ],
+  "streak_counts": [
+    503,
+    79,
+    19,
+    7,
+    3
+  ],
+  "repeats": 673,
+  "new_channel_repeats": 253
+}

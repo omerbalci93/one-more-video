@@ -21,7 +21,7 @@ Two related questions explore what happens inside a rabbit hole.
 
 ![Accuracy on reserved viewing sessions](figures/final.png)
 
-The five-video lead over one was **1.49 percentage points**. The 95% interval runs from -0.30 to +3.41 points, and the lead disappeared with a shorter session gap. I found no reliable advantage for five clues.
+The five-video lead over one was **1.49 percentage points**. The 95% interval runs from -0.30 to +3.40 points, and the lead disappeared with a shorter session gap. I found no reliable advantage for five clues.
 
 ### How deep did the rabbit hole go?
 
@@ -30,7 +30,9 @@ The five-video lead over one was **1.49 percentage points**. The 95% interval ru
 
 A cluster is an imperfect stand-in for a subject. In my second blind review, the model split 10 of 17 pairs I considered related. These numbers describe recorded starts and algorithmic labels.
 
-**[Read the final results and robustness checks](results.md)** · [See the original development heatmap and streak curve](behavior.md) · [Explore the notebook](01_eda.ipynb)
+**[01 · Explore viewing patterns](01_eda.ipynb)** · **[02 · Run the modeling notebook](02_modeling.ipynb)** · [Full evaluation](results.md) · [Transition heatmap](behavior.md)
+
+Both notebooks have saved outputs for GitHub. The second notebook runs with the published summary and a fictional example. [Setup and project map](REPRODUCE.md)
 
 ## What makes prediction tricky?
 
@@ -54,7 +56,7 @@ I rated 60 random adjacent title pairs from development sessions without seeing 
 
 ![Human pair judgments compared with the ten-cluster assignments](figures/review.png)
 
-The key weakness is missed connections. Only 5 of 18 pairs I rated as sharing a subject landed in the same cluster. The model flagged 9 pairs as matches overall, compared with my 18. This could make streaks look shorter. The reported 17.2% continuation rate measures **cluster persistence**. This review does not directly estimate continuation after a two-video streak.
+The key weakness is missed connections. Only 5 of 18 pairs I rated as sharing a subject landed in the same cluster. The model flagged 9 pairs as matches overall, compared with my 18. This could make streaks look shorter. The development sample’s 17.2% continuation rate measures **cluster persistence**. This review does not directly estimate continuation after a two-video streak.
 
 | Groups | Correct out of 58 | Same-subject precision | Same-subject recall | F1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -73,6 +75,8 @@ Direct title similarity looked promising on the first review. On a second blind 
 **[Compare the exploratory results and the second blind review](topic_comparison.md)**
 
 ### Reproduce the topic analysis
+
+Start with the [environment and database setup](REPRODUCE.md).
 
 Run these commands from the repository after preparing the database. Only the download step needs network access after dependency installation. Vectors, assignments and review titles stay in the sibling private folder.
 
@@ -116,11 +120,11 @@ The script creates or refreshes `../private/youtube.sqlite` beside the repositor
 - **Study window.** Use records from 2023 onward after a gap in coverage. This export resumes in July 2023. Earlier starts stay in the archive. Times use UTC+3.
 - **Starts.** The `starts` table preserves repeated plays and adds local calendar fields, session position, prior uninterrupted starts, time since the previous start, channel repeats and first observed channels. Weekdays start at Monday = 0. Channel history restarts at the study boundary.
 - **Boundaries.** An excluded record breaks the sequence. The end state distinguishes a following usable start, a session boundary, an interruption and the open end of the export. End state and gaps observed at the prediction target must never become predictor inputs.
-- **Sessions.** Tables `sessions_30`, `sessions_45` and `sessions_60` summarize exclusions and possible predictions at each gap in minutes. The primary 45-minute definition reserves the last 20% of whole study sessions for evaluation. The alternative gaps are used only to compare sample sizes here.
+- **Sessions.** Tables `sessions_30`, `sessions_45` and `sessions_60` summarize exclusions and possible predictions at each gap in minutes. The primary 45-minute definition reserves the last 20% of whole study sessions for evaluation. The final sensitivity checks rebuild these groups at the original time boundary.
 
 ## First milestone — check the export
 
-The local audit uses Python 3.10+ and the standard library. Run these commands from the repository root. All tests use fictional records.
+The local audit uses Python 3.11+ and the standard library. Run these commands from the repository root after installing the review dependencies. Tests use fictional records and public aggregate outputs.
 
 ```powershell
 python -m unittest discover -s tests -v

@@ -20,7 +20,7 @@ Cluster 7 was the most frequent target in training (974/6,702, 14.5%). Its share
 
 ## How much evidence is there?
 
-Five clues rescued 209 misses and lost 172 predictions that one clue got right. The primary difference is **+1.49 percentage points** (95% interval −0.30 to +3.41). The data are compatible with a small disadvantage or a modest benefit. Log loss penalizes confident mistakes. Its difference was +0.0050 (−0.0083 to +0.0167), slightly favoring one clue.
+Five clues rescued 209 misses and lost 172 predictions that one clue got right. The primary difference is **+1.49 percentage points** (95% interval −0.30 to +3.40). The data are compatible with a small disadvantage or a modest benefit. Log loss penalizes confident mistakes. Its difference was +0.0050 (−0.0083 to +0.0167), slightly favoring one clue.
 
 I resampled whole contributing sessions 3,000 times with replacement, using the same draws for both models. This keeps overlapping examples together. The percentile intervals describe variation across sessions for these fitted models. They do not capture retraining uncertainty, labeling errors or longer-term dependence across sessions.
 
@@ -47,6 +47,8 @@ The median number of extra starts was zero. The survival curve crossed 50% at th
 In the [second blind review](topic_comparison.md#second-blind-review), 10 of 17 human-rated related pairs crossed cluster boundaries. The models predict assigned labels. A streak can end in the data while the viewer stays on the same subject. These results describe one person's recorded starts and do not establish watch duration, Home recommendations or their causal influence.
 
 ## Reproduce locally
+
+[Run the second notebook](02_modeling.ipynb) for a public walkthrough with aggregate results and a fictional model fit. The [project map](REPRODUCE.md) explains which steps need private files.
 
 Follow the [database setup](README.md#build-the-dataset-and-run-the-notebook) and [topic assignment steps](README.md#reproduce-the-topic-analysis). In the project environment run the following commands from the repository root. The first uses the private database and assignments. The second also rebuilds gap and ad checks from the same original export and saves both aggregate charts.
 
